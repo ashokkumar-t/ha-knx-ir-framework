@@ -1,0 +1,1 @@
+"""KNX transport adapters."""
