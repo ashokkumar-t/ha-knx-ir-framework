@@ -1,0 +1,18 @@
+contract:
+  version: 1
+  dispatcher_domain: script
+  input:
+    required: [device_id, command, payload, transport, retry_attempts]
+  guarantees:
+    - validate_transport_settings
+    - translate_payload
+    - execute_io
+    - report_failures
+  rules:
+    owns_retry_policy: false
+    knows_device_family: false
+    blocks_event_loop: false
+  errors:
+    invalid_settings: "Transport settings are invalid: {details}"
+    unavailable: "Transport endpoint '{endpoint}' is unavailable."
+    send_failed: "Transport failed to send '{command}': {details}"

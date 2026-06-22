@@ -1,0 +1,37 @@
+send_command:
+  name: Send IR command
+  description: Dispatch a named command declared by a generic device definition.
+  fields:
+    device:
+      required: true
+      selector:
+        object:
+    command:
+      required: true
+      selector:
+        text:
+    retries:
+      default: 3
+      selector:
+        number:
+          min: 1
+          max: 5
+          mode: box
+
+apply_operation:
+  name: Apply generic operation
+  description: Apply power, toggle, increase, decrease, or set_value.
+  fields:
+    device:
+      required: true
+      selector:
+        object:
+    operation:
+      required: true
+      selector:
+        select:
+          options: [power, toggle, increase, decrease, set_value]
+    value:
+      required: false
+      selector:
+        text:

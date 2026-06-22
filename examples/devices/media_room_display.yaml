@@ -1,0 +1,22 @@
+device:
+  id: media_room_display
+  name: Media Room Display
+  room: Media Room
+  manufacturer: Example Manufacturer
+  model: Example Model
+  transport:
+    type: global_cache_itach
+    dispatcher: script.knx_ir_transport_global_cache
+    settings:
+      remote_entity: remote.media_room_ir
+      repeats: 1
+      delay_secs: 0.4
+  capabilities: [power, volume, source]
+  commands:
+    power: POWER
+    toggle: POWER_TOGGLE
+    increase: VOLUME_UP
+    decrease: VOLUME_DOWN
+    set_value_hdmi_1: INPUT_HDMI1
+  state:
+    helper: input_text.media_room_display_state

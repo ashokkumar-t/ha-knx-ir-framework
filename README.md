@@ -21,6 +21,8 @@ custom_components/knx_ir_framework/
   domain/           Transport-independent models and contracts
   infrastructure/   KNX, IR, and persistence adapters
   manifest.json     Home Assistant integration metadata
+framework/          Reusable YAML core, engines, transports, and utilities
+examples/           Portable device definitions and package composition
 docs/               Architecture and development guidance
 tests/              Automated tests mirroring the integration layers
 ```
@@ -29,7 +31,7 @@ See [Architecture](docs/architecture.md) for dependency rules and [Development](
 
 ## Status
 
-Sprint 1 establishes repository governance, documentation, automation, and the package structure. The integration is not yet ready for production installation.
+Sprint 2 provides the `v0.2.0-alpha` device-agnostic core, including command dispatch, transport and helper contracts, validation, logging, templates, scripts, examples, and tests. It remains an alpha release and is not yet recommended for production installations.
 
 ## Contributing
 
