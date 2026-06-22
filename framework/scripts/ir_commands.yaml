@@ -1,0 +1,86 @@
+knx_ir_execute:
+  alias: KNX IR - Execute command
+  description: Validate and dispatch one device command through its transport script.
+  mode: queued
+  max: 50
+  fields:
+    device:
+      name: Device definition
+      description: Generic device mapping that follows common/device_model.yaml.
+      required: true
+      selector:
+        object:
+    command:
+      name: Command
+      description: Command key declared by the device definition.
+      required: true
+      selector:
+        text:
+    retries:
+      name: Retry attempts
+      default: 3
+      selector:
+        number:
+          min: 1
+          max: 5
+          mode: box
+  sequence:
+    - variables:
+        device_id: "{{ device.id | default('unknown') }}"
+        command_payload: "{{ device.commands.get(command) }}"
+        dispatcher: "{{ device.transport.dispatcher | default('') }}"
+        attempts: "{{ [1, [retries | int(3), 5] | min] | max }}"
+    - condition: template
+      value_template: >-
+        {{ device_id != 'unknown'
+           and command_payload is not none
+           and dispatcher.startswith('script.') }}
+    - action: system_log.write
+      data:
+        level: debug
+        logger: custom_components.knx_ir_framework
+        message: >-
+          Dispatching command '{{ command }}' for '{{ device_id }}'
+          through '{{ dispatcher }}'.
+    - action: script.turn_on
+      target:
+        entity_id: "{{ dispatcher }}"
+      data:
+        variables:
+          device_id: "{{ device_id }}"
+          command: "{{ command }}"
+          payload: "{{ command_payload }}"
+          transport: "{{ device.transport.settings | default({}) }}"
+          retry_attempts: "{{ attempts }}"
+    - event: knx_ir.command_dispatched
+      event_data:
+        device_id: "{{ device_id }}"
+        command: "{{ command }}"
+
+knx_ir_apply_operation:
+  alias: KNX IR - Apply generic operation
+  description: Map a reusable operation to a declared device command.
+  mode: queued
+  fields:
+    device:
+      required: true
+      selector:
+        object:
+    operation:
+      required: true
+      selector:
+        select:
+          options: [power, toggle, increase, decrease, set_value]
+    value:
+      required: false
+      selector:
+        text:
+  sequence:
+    - variables:
+        resolved_command: >-
+          {{ operation if value is not defined or value in ['', none]
+             else operation ~ '_' ~ value }}
+    - action: script.knx_ir_execute
+      data:
+        device: "{{ device }}"
+        command: "{{ resolved_command }}"

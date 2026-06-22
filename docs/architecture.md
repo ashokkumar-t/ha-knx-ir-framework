@@ -4,6 +4,8 @@
 
 The framework receives events from a KNX installation, resolves them to device-independent commands, and sends the corresponding infrared payload through a configured IR adapter. Home Assistant owns lifecycle and configuration; the framework owns mapping and dispatch behavior.
 
+The YAML framework in `framework/` is the portable public core. The custom integration is its Home Assistant lifecycle boundary; future device modules are data providers and must not copy orchestration logic.
+
 ```text
 KNX bus -> KNX adapter -> application use case -> domain mapping -> IR adapter -> device
                               ^
@@ -65,3 +67,13 @@ Tests mirror this structure. Contract tests may be shared across adapter impleme
 ## Architectural decisions
 
 Significant decisions should be recorded in `docs/decisions/` using the existing template. A decision record is immutable after acceptance; superseding decisions link to the record they replace.
+
+## Device extension contract
+
+A new device family contributes only:
+
+1. A definition conforming to `framework/common/device_model.yaml`.
+2. A mapping of stable command names to transport payloads.
+3. A list of capabilities used to select an entity profile.
+
+The IR engine resolves and dispatches commands without knowing the device family. The transport dispatcher owns vendor I/O. Helper, logging, retry, and validation behavior remains in the core.

@@ -1,0 +1,16 @@
+validation:
+  entity_id:
+    pattern: "^[a-z_][a-z0-9_]*\\.[a-z0-9_]+$"
+    error: "'{value}' is not a valid Home Assistant entity ID."
+  helper_existence:
+    domains: [input_boolean, input_number, input_select, input_text]
+    error: "Required helper '{value}' does not exist."
+  remote_existence:
+    domain: remote
+    error: "Remote entity '{value}' does not exist."
+  blueprint_compatibility:
+    minimum_version: 1
+    error: "Blueprint version '{value}' is not supported; expected version 1 or newer."
+  device_model:
+    schema: ../common/device_model.yaml
+    error: "Device definition '{value}' does not match the core device model."

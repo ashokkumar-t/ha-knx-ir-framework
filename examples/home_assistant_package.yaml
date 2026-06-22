@@ -1,0 +1,11 @@
+# Illustrative Home Assistant package composition.
+script: !include ../framework/scripts/ir_commands.yaml
+
+input_text:
+  media_room_display_state:
+    name: Media Room Display State
+    initial: unknown
+    max: 64
+
+# Transport scripts are merged into the script domain by the package author.
+# Device definitions remain data and are passed to script.knx_ir_execute.

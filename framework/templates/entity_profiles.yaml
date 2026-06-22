@@ -1,0 +1,28 @@
+profiles:
+  switch:
+    required_capabilities: [power]
+    operations: [power, toggle]
+  light:
+    required_capabilities: [power]
+    optional_capabilities: [brightness, color, color_temperature]
+    operations: [power, toggle, increase, decrease, set_value]
+  fan:
+    required_capabilities: [power]
+    optional_capabilities: [speed, direction, oscillation]
+    operations: [power, toggle, increase, decrease, set_value]
+  climate:
+    required_capabilities: [power, temperature]
+    optional_capabilities: [mode, fan_speed, swing]
+    operations: [power, increase, decrease, set_value]
+  media_player:
+    required_capabilities: [power]
+    optional_capabilities: [volume, source, channel, playback]
+    operations: [power, toggle, increase, decrease, set_value]
+  cover:
+    required_capabilities: [position]
+    optional_capabilities: [tilt]
+    operations: [increase, decrease, set_value]
+rules:
+  device_family_specific_logic: forbidden
+  entity_ids: supplied_by_device_definition
+  state_source: helper_manager

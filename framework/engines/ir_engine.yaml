@@ -1,0 +1,29 @@
+engine:
+  id: knx_ir_core
+  version: 0.2.0-alpha
+  description: Device-agnostic IR command validation and dispatch pipeline.
+  input:
+    required: [device, command]
+    optional: [context, retries]
+  pipeline:
+    - validate_device
+    - validate_command
+    - resolve_transport
+    - log_dispatch
+    - dispatch_transport
+    - synchronize_state
+    - log_result
+  retry:
+    attempts: 3
+    delay_seconds: 1
+    backoff: fixed
+  errors:
+    invalid_device: "Device definition failed validation: {details}"
+    unknown_command: "Command '{command}' is not declared for device '{device_id}'."
+    unavailable_transport: "Transport dispatcher '{dispatcher}' is unavailable."
+    dispatch_failed: "IR dispatch failed after {attempts} attempts: {details}"
+  events:
+    startup: knx_ir.framework_started
+    shutdown: knx_ir.framework_stopped
+    dispatch: knx_ir.command_dispatched
+    failure: knx_ir.command_failed

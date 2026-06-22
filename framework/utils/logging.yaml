@@ -1,0 +1,25 @@
+logging:
+  logger: custom_components.knx_ir_framework
+  default_level: info
+  levels: [debug, info, warning, error]
+  lifecycle_events:
+    startup:
+      level: info
+      message: "KNX IR framework started (version {version})."
+    shutdown:
+      level: info
+      message: "KNX IR framework stopped."
+    warning:
+      level: warning
+      message: "KNX IR warning: {details}"
+    error:
+      level: error
+      message: "KNX IR error: {details}"
+    debug:
+      level: debug
+      message: "KNX IR debug: {details}"
+  context_fields: [device_id, command, transport, correlation_id]
+  redact_fields: [token, password, api_key, payload_secret]
+  telemetry:
+    enabled: false
+    provider: null

@@ -1,0 +1,44 @@
+knx_ir_transport_global_cache:
+  alias: KNX IR Transport - Global Cache iTach
+  description: Send a normalized payload through a Home Assistant remote entity.
+  mode: parallel
+  max: 20
+  fields:
+    device_id:
+      required: true
+      selector:
+        text:
+    command:
+      required: true
+      selector:
+        text:
+    payload:
+      required: true
+      selector:
+        text:
+    transport:
+      required: true
+      selector:
+        object:
+    retry_attempts:
+      required: false
+      default: 1
+      selector:
+        number:
+          min: 1
+          max: 5
+  sequence:
+    - variables:
+        remote_entity: "{{ transport.remote_entity | default('') }}"
+        repeat_count: "{{ transport.repeats | default(1) | int }}"
+        repeat_delay: "{{ transport.delay_secs | default(0.4) | float }}"
+    - condition: template
+      value_template: "{{ remote_entity.startswith('remote.') }}"
+    - action: remote.send_command
+      target:
+        entity_id: "{{ remote_entity }}"
+      data:
+        device: "{{ device_id }}"
+        command: "{{ payload }}"
+        num_repeats: "{{ repeat_count }}"
+        delay_secs: "{{ repeat_delay }}"

@@ -1,0 +1,54 @@
+schema_version: 1
+kind: knx_ir_device
+required:
+  - id
+  - name
+  - room
+  - transport
+  - capabilities
+  - commands
+properties:
+  id:
+    type: string
+    pattern: "^[a-z][a-z0-9_]*$"
+    description: Stable identifier used by automations and logs.
+  name:
+    type: string
+    min_length: 1
+  room:
+    type: string
+    min_length: 1
+  manufacturer:
+    type: string
+    default: unknown
+  model:
+    type: string
+    default: unknown
+  transport:
+    type: object
+    required: [type, dispatcher]
+    properties:
+      type:
+        type: string
+      dispatcher:
+        type: entity_id
+        domain: script
+      settings:
+        type: object
+  capabilities:
+    type: array
+    min_items: 1
+    unique: true
+    items:
+      type: string
+      pattern: "^[a-z][a-z0-9_]*$"
+  commands:
+    type: object
+    min_properties: 1
+    values:
+      type: string
+      min_length: 1
+  state:
+    type: object
+    default: {}
+additional_properties: false

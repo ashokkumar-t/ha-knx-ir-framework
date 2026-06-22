@@ -3,7 +3,6 @@
 import json
 from pathlib import Path
 
-
 ROOT = Path(__file__).parents[1]
 INTEGRATION = ROOT / "custom_components" / "knx_ir_framework"
 
@@ -16,7 +15,7 @@ def test_manifest_metadata() -> None:
     assert manifest["domain"] == "knx_ir_framework"
     assert manifest["name"] == "KNX IR Framework"
     assert manifest["iot_class"] == "local_push"
-    assert manifest["version"] == "0.1.0"
+    assert manifest["version"] == "0.2.0-alpha"
 
 
 def test_architecture_packages_exist() -> None:

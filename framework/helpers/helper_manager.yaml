@@ -1,0 +1,25 @@
+manager:
+  id: knx_ir_helper_manager
+  version: 1
+  supported_domains:
+    - input_boolean
+    - input_number
+    - input_select
+    - input_text
+  operations:
+    create:
+      strategy: declarative
+      validation: validate_helper_definition
+    update:
+      strategy: service_call
+      validation: validate_helper_exists
+    restore:
+      strategy: home_assistant_restore_state
+    synchronize:
+      strategy: event_driven
+      event: state_changed
+  required_definition_fields: [id, domain, name]
+  errors:
+    invalid_entity_id: "Helper entity ID '{entity_id}' is invalid."
+    missing_helper: "Required helper '{entity_id}' does not exist."
+    unsupported_domain: "Helper domain '{domain}' is not supported."
